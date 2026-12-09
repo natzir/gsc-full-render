@@ -14,7 +14,7 @@
 </head>
 <body>
 <h1>WRS shadow DOM and iframe test</h1>
-<p>What Google's rendered HTML keeps of what isn't in the page's own DOM tree: open, closed and declarative shadow roots, the page's own text slotted into one or left out of it, and iframes of an indexable page and of a noindex one. Each part has a made-up word and a link of its own: the HTML tab of URL Inspection shows where each one ends up, and a Google search for the word whether it was indexed as part of this page. The shadow roots style their paragraphs red: if that red reaches this paragraph, their styles were taken out of the shadow root.</p>
+<p>What Google's rendered HTML keeps of what isn't in the page's own DOM tree: open, closed and declarative shadow roots, the page's own text slotted into one or left out of it, and iframes of an indexable page and of a noindex one. Each part has a made-up word and a link of its own: the HTML tab of URL Inspection shows where each one ends up, and a Google search for the word whether it was indexed as part of this page. Each link leads to a page that nothing else links to, so if URL Inspection knows that page, Google found the link; <a href="link-light-dom.html">this link</a>, in the page's own DOM, is there to compare. The shadow roots style their paragraphs red: if that red reaches this paragraph, their styles were taken out of the shadow root.</p>
 <pre id="status">status: script did not run</pre>
 
 <section>
@@ -29,7 +29,7 @@
 
 <section>
 <h2>3. Declarative shadow root, in the HTML</h2>
-<div id="declarative"><template shadowrootmode="open"><style>p { color: #b00; }</style><p>Declarative shadow root text: bezusukirufi. <a href="../experiments.html?from=declarative-shadow">Link in the declarative shadow root</a></p></template></div>
+<div id="declarative"><template shadowrootmode="open"><style>p { color: #b00; }</style><p>Declarative shadow root text: bezusukirufi. <a href="link-declarative-shadow.html">Link in the declarative shadow root</a></p></template></div>
 </section>
 
 <section>
@@ -47,7 +47,7 @@
   const component = (mode, text, from) => class extends HTMLElement {
     constructor() {
       super();
-      this.attachShadow({ mode }).innerHTML = `<style>p { color: #b00; }</style><p>${text} <a href="../experiments.html?from=${from}">Link in the ${mode} shadow root</a></p><slot></slot>`;
+      this.attachShadow({ mode }).innerHTML = `<style>p { color: #b00; }</style><p>${text} <a href="link-${from}.html">Link in the ${mode} shadow root</a></p><slot></slot>`;
     }
   };
   customElements.define('shadow-open', component('open', 'Open shadow root text: tegifamopobo.', 'open-shadow'));
